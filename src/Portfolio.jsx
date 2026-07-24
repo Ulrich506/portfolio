@@ -238,6 +238,7 @@ function SkillBar({ stat, index }) {
   );
 }
 
+/* CARTE PROJET NETTOYÉE POUR ÉVITER LE DOUBLE-CLIC CONFLICTUEL */
 function ProjectCard({ project }) {
   const [open, setOpen] = useState(false);
   const category = CATEGORIES[project.category];
@@ -247,7 +248,6 @@ function ProjectCard({ project }) {
     <div
       className="quest"
       style={{ "--tier-color": category.color, "--tier-glow": category.glow }}
-      onClick={() => setOpen((o) => !o)}
     >
       <div className="questTop">
         <span className="tierBadge">
@@ -266,7 +266,11 @@ function ProjectCard({ project }) {
           </span>
         ))}
       </div>
-      <button className="expandBtn" onClick={(e) => { e.stopPropagation(); setOpen((o) => !o); }}>
+      <button 
+        className="expandBtn" 
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+      >
         {open ? "− Masquer le détail" : "+ En savoir plus"}
       </button>
       <div className={`questDetail ${open ? "open" : ""}`}>
@@ -311,15 +315,16 @@ export default function Portfolio() {
           min-height: 100vh;
           padding: 0;
           line-height: 1.5;
+          overflow-x: hidden;
         }
 
         .container {
           max-width: 960px;
           margin: 0 auto;
-          padding: 0 24px;
+          padding: 0 clamp(12px, 4vw, 24px);
         }
 
-        /* NAVBAR */
+        /* NAVBAR RESPONSIVE */
         .navbar {
           position: sticky;
           top: 0;
@@ -327,18 +332,20 @@ export default function Portfolio() {
           background: rgba(15, 10, 28, 0.85);
           backdrop-filter: blur(12px);
           border-bottom: 1px solid var(--border);
-          padding: 18px 0;
+          padding: clamp(10px, 2vw, 18px) 0;
           transition: border-color 0.3s ease;
         }
         .navContent {
           display: flex;
           justify-content: space-between;
           align-items: center;
+          flex-wrap: wrap;
+          gap: 12px;
         }
         .navLogo {
           font-family: 'Sora', sans-serif;
           font-weight: 800;
-          font-size: 19px;
+          font-size: clamp(15px, 3.5vw, 19px);
           color: var(--text);
           text-decoration: none;
           transition: transform 0.2s ease, text-shadow 0.2s ease;
@@ -350,13 +357,14 @@ export default function Portfolio() {
         .navLogo span { color: var(--magenta); }
         .navLinks {
           display: flex;
-          gap: 24px;
+          gap: clamp(10px, 2.5vw, 24px);
           align-items: center;
+          flex-wrap: wrap;
         }
         .navLink {
           color: var(--muted);
           text-decoration: none;
-          font-size: 14px;
+          font-size: clamp(11px, 2.5vw, 14px);
           font-family: 'JetBrains Mono', monospace;
           transition: color 0.2s ease, transform 0.2s ease;
           display: inline-block;
@@ -368,26 +376,27 @@ export default function Portfolio() {
 
         /* HERO & PROFIL PHOTO */
         .hero {
-          padding: 64px 0 48px;
+          padding: clamp(24px, 6vw, 64px) 0 clamp(20px, 4vw, 48px);
           display: flex;
           align-items: center;
-          gap: 40px;
+          gap: clamp(20px, 5vw, 40px);
           flex-wrap: wrap;
         }
+
         .profileWrap {
           position: relative;
-          width: 140px;
-          height: 140px;
+          width: clamp(140px, 25vw, 200px);
+          height: clamp(140px, 25vw, 200px);
           border-radius: 50%;
-          padding: 4px;
+          padding: 5px;
           background: linear-gradient(135deg, var(--magenta), var(--cyan));
-          box-shadow: 0 0 25px rgba(255, 93, 162, 0.3);
+          box-shadow: 0 0 30px rgba(255, 93, 162, 0.35);
           flex-shrink: 0;
           transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
         .profileWrap:hover {
-          transform: scale(1.06) rotate(2deg);
-          box-shadow: 0 0 35px rgba(94, 231, 255, 0.5);
+          transform: scale(1.05) rotate(2deg);
+          box-shadow: 0 0 40px rgba(94, 231, 255, 0.5);
         }
         .profileImg {
           width: 100%;
@@ -397,38 +406,42 @@ export default function Portfolio() {
           background: var(--surface);
           display: block;
         }
-        .heroText { flex: 1; min-width: 260px; }
+        .heroText { 
+          flex: 1; 
+          min-width: min(100%, 260px); 
+        }
         .kicker {
           font-family: 'JetBrains Mono', monospace;
           color: var(--cyan);
-          font-size: 13px;
+          font-size: clamp(11px, 2.5vw, 13px);
           letter-spacing: 0.12em;
           text-transform: uppercase;
         }
         h1.name {
           font-family: 'Sora', sans-serif;
           font-weight: 800;
-          font-size: clamp(30px, 4.5vw, 48px);
+          font-size: clamp(20px, 5.5vw, 44px);
           margin: 6px 0 4px;
           background: linear-gradient(90deg, #fff 0%, var(--gold) 120%);
           -webkit-background-clip: text;
           background-clip: text;
           color: transparent;
+          word-break: break-word;
         }
         .class {
           font-family: 'Sora', sans-serif;
           font-weight: 600;
-          font-size: 18px;
+          font-size: clamp(14px, 3.5vw, 18px);
           color: var(--text);
           margin: 0 0 14px;
         }
         .class span { color: var(--magenta); }
-        .tagline { color: var(--muted); font-size: 15px; max-width: 560px; margin: 0 0 22px; }
+        .tagline { color: var(--muted); font-size: clamp(13px, 2.8vw, 15px); max-width: 560px; margin: 0 0 22px; }
         .heroBtns { display: flex; gap: 12px; flex-wrap: wrap; }
         .btn {
           font-family: 'Sora', sans-serif;
           font-weight: 600;
-          font-size: 14px;
+          font-size: clamp(12px, 2.5vw, 14px);
           padding: 10px 18px;
           border-radius: 10px;
           border: 1px solid var(--border);
@@ -448,12 +461,12 @@ export default function Portfolio() {
           box-shadow: 0 8px 20px -6px rgba(94, 231, 255, 0.3);
         }
 
-        /* SECTIONS */
-        section { padding: 52px 0; }
-        .sectionHead { text-align: center; margin-bottom: 40px; }
+        /* SECTIONS ADAPTATIVE */
+        section { padding: clamp(30px, 6vw, 52px) 0; }
+        .sectionHead { text-align: center; margin-bottom: clamp(24px, 5vw, 40px); }
         h2.sectionTitle {
           font-family: 'Sora', sans-serif;
-          font-size: 32px;
+          font-size: clamp(20px, 5vw, 32px);
           font-weight: 800;
           margin: 0;
           position: relative;
@@ -477,16 +490,16 @@ export default function Portfolio() {
           width: 90px;
         }
 
-        /* TIMELINE EXPÉRIENCE CHRONOLOGIQUE ET EFFET HOVER */
+        /* TIMELINE EXPÉRIENCE CHRONOLOGIQUE ET RESPONSIVE */
         .timelineContainer {
           position: relative;
-          padding-left: 36px;
+          padding-left: clamp(24px, 5vw, 36px);
           max-width: 760px;
           margin: 0 auto;
         }
         .timelineLine {
           position: absolute;
-          left: 11px;
+          left: clamp(7px, 2vw, 11px);
           top: 12px;
           bottom: 12px;
           width: 2px;
@@ -494,12 +507,12 @@ export default function Portfolio() {
         }
         .timelineItem {
           position: relative;
-          margin-bottom: 28px;
+          margin-bottom: clamp(20px, 4vw, 28px);
         }
         .timelineItem:last-child { margin-bottom: 0; }
         .timelineDot {
           position: absolute;
-          left: -36px;
+          left: clamp(-24px, -5vw, -36px);
           top: 16px;
           width: 14px;
           height: 14px;
@@ -519,7 +532,7 @@ export default function Portfolio() {
           background: var(--surface-card);
           border: 1px solid var(--border);
           border-radius: 16px;
-          padding: 22px 26px;
+          padding: clamp(14px, 3.5vw, 26px);
           transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
         .timelineCard:hover {
@@ -530,13 +543,13 @@ export default function Portfolio() {
         .datePill {
           display: inline-block;
           font-family: 'Sora', sans-serif;
-          font-size: 12px;
+          font-size: clamp(10px, 2.2vw, 12px);
           font-weight: 700;
           background: linear-gradient(90deg, #6366f1, #3b82f6);
           color: #fff;
-          padding: 4px 14px;
+          padding: 4px 12px;
           border-radius: 999px;
-          margin-bottom: 12px;
+          margin-bottom: 10px;
           transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .timelineCard:hover .datePill {
@@ -545,34 +558,34 @@ export default function Portfolio() {
         }
         .roleTitle {
           font-family: 'Sora', sans-serif;
-          font-size: 20px;
+          font-size: clamp(16px, 3.5vw, 20px);
           font-weight: 700;
           margin: 0 0 4px;
         }
         .companyName {
           font-family: 'JetBrains Mono', monospace;
-          font-size: 13.5px;
+          font-size: clamp(12px, 2.5vw, 13.5px);
           color: var(--cyan);
           margin-bottom: 10px;
         }
         .roleDesc {
           color: var(--muted);
-          font-size: 14px;
+          font-size: clamp(12.5px, 2.5vw, 14px);
           margin: 0;
           line-height: 1.6;
         }
 
-        /* FORMATIONS ET CENTRES D'INTÉRÊT */
+        /* FORMATIONS ET CENTRES D'INTÉRÊT Grid dynamic */
         .dualGrid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
           gap: 20px;
         }
         .formCard {
           background: var(--surface-card);
           border: 1px solid var(--border);
           border-radius: 16px;
-          padding: 24px;
+          padding: clamp(16px, 4vw, 24px);
           transition: all 0.3s ease;
         }
         .formCard:hover {
@@ -582,7 +595,7 @@ export default function Portfolio() {
         }
         .formCardTitle {
           font-family: 'Sora', sans-serif;
-          font-size: 18px;
+          font-size: clamp(15px, 3.2vw, 18px);
           font-weight: 700;
           display: flex;
           align-items: center;
@@ -593,12 +606,16 @@ export default function Portfolio() {
           padding-bottom: 12px;
         }
         .formList { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }
-        .formItem { font-size: 14px; color: var(--muted); }
+        .formItem { font-size: clamp(12.5px, 2.5vw, 14px); color: var(--muted); }
         .formItem strong { color: var(--text); font-weight: 600; display: block; }
         .formPeriod { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); }
 
-        /* SKILLS EFFET HOVER */
-        .statsGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        /* SKILLS EFFET HOVER DYNAMIC */
+        .statsGrid { 
+          display: grid; 
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); 
+          gap: 16px; 
+        }
         .statCard {
           background: var(--surface-card);
           border: 1px solid var(--border);
@@ -619,7 +636,7 @@ export default function Portfolio() {
         .statTags { display: flex; flex-wrap: wrap; gap: 6px; }
 
         .pill {
-          font-size: 11.5px;
+          font-size: clamp(10px, 2.2vw, 11.5px);
           padding: 4px 10px;
           border-radius: 999px;
           background: var(--surface);
@@ -634,11 +651,11 @@ export default function Portfolio() {
         }
         .pill.mono { font-family: 'JetBrains Mono', monospace; }
 
-        /* PROJETS HOVER */
+        /* PROJETS HOVER DYNAMIC */
         .filters { display: flex; gap: 8px; justify-content: center; margin-bottom: 26px; flex-wrap: wrap; }
         .filterBtn {
           font-family: 'JetBrains Mono', monospace;
-          font-size: 12.5px;
+          font-size: clamp(11px, 2.5vw, 12.5px);
           padding: 8px 14px;
           border-radius: 8px;
           border: 1px solid var(--border);
@@ -650,13 +667,16 @@ export default function Portfolio() {
         .filterBtn:hover { border-color: var(--magenta); color: var(--text); }
         .filterBtn.active { background: var(--surface-card); color: var(--text); border-color: var(--magenta); box-shadow: 0 0 12px rgba(255, 93, 162, 0.3); }
         
-        .questGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+        .questGrid { 
+          display: grid; 
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); 
+          gap: 18px; 
+        }
         .quest {
           background: var(--surface-card);
           border: 1px solid var(--border);
           border-radius: 16px;
-          padding: 20px;
-          cursor: pointer;
+          padding: clamp(16px, 3.5vw, 20px);
           transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
         .quest:hover {
@@ -664,11 +684,11 @@ export default function Portfolio() {
           border-color: var(--tier-color);
           box-shadow: 0 14px 32px -10px var(--tier-glow);
         }
-        .questTop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .questTop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px; }
         .tierBadge { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--tier-color); border: 1px solid var(--tier-color); padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
         .statusBadge { font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 3px 9px; border-radius: 999px; }
         .statusBadge.done { color: #7ee787; background: rgba(126,231,135,0.08); border: 1px solid rgba(126,231,135,0.2); }
-        .questTitle { font-family: 'Sora', sans-serif; font-size: 18px; margin: 0 0 2px; }
+        .questTitle { font-family: 'Sora', sans-serif; font-size: clamp(16px, 3.5vw, 18px); margin: 0 0 2px; }
         .questSubtitle { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
         .questSummary { font-size: 13.5px; color: var(--text); opacity: 0.9; margin: 0 0 14px; }
         .techLabel { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
@@ -678,9 +698,9 @@ export default function Portfolio() {
         .questDetail { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; font-size: 13.5px; color: var(--muted); }
         .questDetail.open { max-height: 200px; margin-top: 12px; }
 
-        /* FOOTER */
+        /* FOOTER RESPONSIVE */
         footer {
-          padding: 48px 0 32px;
+          padding: clamp(24px, 5vw, 48px) 0 32px;
           border-top: 1px solid var(--border);
           text-align: center;
           margin-top: 40px;
@@ -688,13 +708,13 @@ export default function Portfolio() {
         .footerSocials {
           display: flex;
           justify-content: center;
-          gap: 12px;
+          gap: clamp(8px, 2vw, 12px);
           margin-bottom: 24px;
           flex-wrap: wrap;
         }
         .socialIconBtn {
-          width: 44px;
-          height: 44px;
+          width: clamp(38px, 8vw, 44px);
+          height: clamp(38px, 8vw, 44px);
           border-radius: 50%;
           background: #1c1533;
           border: 1px solid var(--border);
@@ -720,13 +740,13 @@ export default function Portfolio() {
         }
         .footerSub {
           font-family: 'JetBrains Mono', monospace;
-          font-size: 13px;
+          font-size: clamp(11px, 2.5vw, 13px);
           color: var(--muted);
           margin-bottom: 16px;
         }
         .footerPhones {
           font-family: 'JetBrains Mono', monospace;
-          font-size: 12.5px;
+          font-size: clamp(11px, 2.5vw, 12.5px);
           color: var(--cyan);
           display: flex;
           justify-content: center;
@@ -740,6 +760,69 @@ export default function Portfolio() {
         .footerPhones span:hover {
           color: var(--gold);
           transform: scale(1.05);
+        }
+
+        /* ---------------------------------------------------------
+           MEDIA QUERIES SPÉCIFIQUES POUR COLONNE UNIQUE & PETITS ÉCRANS
+           --------------------------------------------------------- */
+        @media (max-width: 600px) {
+          .statsGrid,
+          .questGrid,
+          .dualGrid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .hero {
+            flex-direction: column;
+            text-align: center;
+          }
+
+          .heroText {
+            min-width: 100%;
+          }
+
+          .heroBtns {
+            justify-content: center;
+          }
+
+          .navContent {
+            justify-content: center;
+          }
+
+          .navLinks {
+            justify-content: center;
+            width: 100%;
+          }
+
+          .profileWrap {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+          }
+
+          h1.name {
+            font-size: clamp(18px, 7vw, 30px);
+          }
+        }
+
+        @media (max-width: 320px) {
+          .navLinks {
+            gap: 8px;
+          }
+          .timelineContainer { 
+            padding-left: 20px; 
+          }
+          .timelineDot { 
+            left: -20px; 
+            width: 10px; 
+            height: 10px; 
+          }
+          .socialIconBtn {
+            width: 34px;
+            height: 34px;
+          }
         }
       `}</style>
 
@@ -760,7 +843,6 @@ export default function Portfolio() {
         {/* HERO */}
         <div className="hero">
           <div className="profileWrap">
-            {/* PHOTO DE PROFIL COMPATIBLE REACT / VITE / NEXT SERVIE DEPUIS /public */}
             <img 
               src="/ulrich_photo.png" 
               alt="Ulrich Alexandroh" 
@@ -780,7 +862,6 @@ export default function Portfolio() {
               <a className="btn" href="https://github.com/Ulrich506" target="_blank" rel="noreferrer">
                 <Icons.Github /> GitHub
               </a>
-              {/* LIEN DE TÉLÉCHARGEMENT DU CV */}
               <a className="btn" href="/ulrich_cv.pdf" download="ulrich_cv.pdf">
                 <Icons.Download /> Télécharger CV
               </a>
@@ -883,7 +964,6 @@ export default function Portfolio() {
             <a href="https://github.com/Ulrich506" target="_blank" rel="noreferrer" className="socialIconBtn" title="GitHub">
               <Icons.Github />
             </a>
-            
             <a href="https://x.com/Ulrich_alexandroh" target="_blank" rel="noreferrer" className="socialIconBtn" title="X (Ulrich_alexandroh)">
               <Icons.X />
             </a>
@@ -916,7 +996,6 @@ export default function Portfolio() {
           <div className="footerPhones">
             <span>📞 034 53 722 50</span>
             <span>📱 032 51 454 16</span>
-            
           </div>
         </footer>
       </div>
