@@ -238,7 +238,6 @@ function SkillBar({ stat, index }) {
   );
 }
 
-/* CARTE PROJET NETTOYÉE POUR ÉVITER LE DOUBLE-CLIC CONFLICTUEL */
 function ProjectCard({ project }) {
   const [open, setOpen] = useState(false);
   const category = CATEGORIES[project.category];
@@ -313,7 +312,7 @@ export default function Portfolio() {
           color: var(--text);
           font-family: 'Inter', sans-serif;
           min-height: 100vh;
-          padding: 0;
+          padding-top: clamp(70px, 10vw, 85px); /* Espace pour la navbar fixe */
           line-height: 1.5;
           overflow-x: hidden;
         }
@@ -324,16 +323,19 @@ export default function Portfolio() {
           padding: 0 clamp(12px, 4vw, 24px);
         }
 
-        /* NAVBAR RESPONSIVE */
+        /* NAVBAR PERMANENTE / FIXE POUR TOUTES LES TAILLES D'ÉCRAN */
         .navbar {
-          position: sticky;
+          position: fixed;
           top: 0;
-          z-index: 100;
-          background: rgba(15, 10, 28, 0.85);
-          backdrop-filter: blur(12px);
+          left: 0;
+          right: 0;
+          width: 100%;
+          z-index: 1000;
+          background: rgba(15, 10, 28, 0.92);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
           border-bottom: 1px solid var(--border);
-          padding: clamp(10px, 2vw, 18px) 0;
-          transition: border-color 0.3s ease;
+          padding: clamp(10px, 2vw, 16px) 0;
         }
         .navContent {
           display: flex;
@@ -374,9 +376,9 @@ export default function Portfolio() {
           transform: translateY(-2px);
         }
 
-        /* HERO & PROFIL PHOTO */
+        /* HERO & PROFIL PHOTO AGRANDIE */
         .hero {
-          padding: clamp(24px, 6vw, 64px) 0 clamp(20px, 4vw, 48px);
+          padding: clamp(24px, 6vw, 56px) 0 clamp(20px, 4vw, 48px);
           display: flex;
           align-items: center;
           gap: clamp(20px, 5vw, 40px);
@@ -385,18 +387,18 @@ export default function Portfolio() {
 
         .profileWrap {
           position: relative;
-          width: clamp(140px, 25vw, 200px);
-          height: clamp(140px, 25vw, 200px);
+          width: clamp(170px, 28vw, 230px);
+          height: clamp(170px, 28vw, 230px);
           border-radius: 50%;
-          padding: 5px;
+          padding: 6px;
           background: linear-gradient(135deg, var(--magenta), var(--cyan));
-          box-shadow: 0 0 30px rgba(255, 93, 162, 0.35);
+          box-shadow: 0 0 32px rgba(255, 93, 162, 0.4);
           flex-shrink: 0;
           transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
         .profileWrap:hover {
           transform: scale(1.05) rotate(2deg);
-          box-shadow: 0 0 40px rgba(94, 231, 255, 0.5);
+          box-shadow: 0 0 45px rgba(94, 231, 255, 0.55);
         }
         .profileImg {
           width: 100%;
@@ -461,7 +463,7 @@ export default function Portfolio() {
           box-shadow: 0 8px 20px -6px rgba(94, 231, 255, 0.3);
         }
 
-        /* SECTIONS ADAPTATIVE */
+        /* SECTIONS */
         section { padding: clamp(30px, 6vw, 52px) 0; }
         .sectionHead { text-align: center; margin-bottom: clamp(24px, 5vw, 40px); }
         h2.sectionTitle {
@@ -490,7 +492,7 @@ export default function Portfolio() {
           width: 90px;
         }
 
-        /* TIMELINE EXPÉRIENCE CHRONOLOGIQUE ET RESPONSIVE */
+        /* TIMELINE EXPÉRIENCE CHRONOLOGIQUE */
         .timelineContainer {
           position: relative;
           padding-left: clamp(24px, 5vw, 36px);
@@ -575,7 +577,7 @@ export default function Portfolio() {
           line-height: 1.6;
         }
 
-        /* FORMATIONS ET CENTRES D'INTÉRÊT Grid dynamic */
+        /* FORMATIONS & CENTRES D'INTÉRÊT */
         .dualGrid {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
@@ -610,7 +612,7 @@ export default function Portfolio() {
         .formItem strong { color: var(--text); font-weight: 600; display: block; }
         .formPeriod { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); }
 
-        /* SKILLS EFFET HOVER DYNAMIC */
+        /* SKILLS */
         .statsGrid { 
           display: grid; 
           grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); 
@@ -651,7 +653,7 @@ export default function Portfolio() {
         }
         .pill.mono { font-family: 'JetBrains Mono', monospace; }
 
-        /* PROJETS HOVER DYNAMIC */
+        /* PROJETS */
         .filters { display: flex; gap: 8px; justify-content: center; margin-bottom: 26px; flex-wrap: wrap; }
         .filterBtn {
           font-family: 'JetBrains Mono', monospace;
@@ -698,7 +700,7 @@ export default function Portfolio() {
         .questDetail { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; font-size: 13.5px; color: var(--muted); }
         .questDetail.open { max-height: 200px; margin-top: 12px; }
 
-        /* FOOTER RESPONSIVE */
+        /* FOOTER */
         footer {
           padding: clamp(24px, 5vw, 48px) 0 32px;
           border-top: 1px solid var(--border);
@@ -762,9 +764,7 @@ export default function Portfolio() {
           transform: scale(1.05);
         }
 
-        /* ---------------------------------------------------------
-           MEDIA QUERIES SPÉCIFIQUES POUR COLONNE UNIQUE & PETITS ÉCRANS
-           --------------------------------------------------------- */
+        /* MEDIA QUERIES */
         @media (max-width: 600px) {
           .statsGrid,
           .questGrid,
@@ -797,8 +797,8 @@ export default function Portfolio() {
           }
 
           .profileWrap {
-            width: 150px;
-            height: 150px;
+            width: 180px;
+            height: 180px;
             margin: 0 auto;
           }
 
@@ -826,13 +826,13 @@ export default function Portfolio() {
         }
       `}</style>
 
-      {/* NAVIGATION */}
+      {/* NAVIGATION : LIENS CORRESPONDANT EXACTEMENT À L'ORDRE DES SECTIONS */}
       <nav className="navbar">
         <div className="container navContent">
           <a href="#" className="navLogo">RAKOTOARISOA<span>.ulrich</span></a>
           <div className="navLinks">
-            <a href="#projects" className="navLink">Projets</a>
             <a href="#skills" className="navLink">Compétences</a>
+            <a href="#projects" className="navLink">Projets</a>
             <a href="#experience" className="navLink">Expérience</a>
             <a href="#formations" className="navLink">Formations</a>
           </div>
@@ -869,7 +869,7 @@ export default function Portfolio() {
           </div>
         </div>
 
-        {/* COMPÉTENCES */}
+        {/* 1. COMPÉTENCES */}
         <section id="skills">
           <div className="sectionHead">
             <h2 className="sectionTitle">Compétences Techniques</h2>
@@ -881,7 +881,7 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* PROJETS */}
+        {/* 2. PROJETS */}
         <section id="projects">
           <div className="sectionHead">
             <h2 className="sectionTitle">Projets Réalisés</h2>
@@ -898,7 +898,7 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* SECTION MON EXPÉRIENCE (ORDRE CHRONOLOGIQUE) */}
+        {/* 3. EXPÉRIENCE */}
         <section id="experience">
           <div className="sectionHead">
             <h2 className="sectionTitle">Mon Expérience</h2>
@@ -919,7 +919,7 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {/* FORMATIONS */}
+        {/* 4. FORMATIONS */}
         <section id="formations">
           <div className="sectionHead">
             <h2 className="sectionTitle">Formations</h2>
