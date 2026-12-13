@@ -99,9 +99,9 @@ const Icons = {
 };
 
 const CATEGORIES = {
-  securite: { label: "Sécurité & Crypto", color: "#ffc857", glow: "rgba(255,200,87,0.35)", icon: Icons.Shield },
-  fullstack: { label: "Full-Stack", color: "#ff5da2", glow: "rgba(255,93,162,0.35)", icon: Icons.Layers },
-  systemes: { label: "Réseaux & DevOps", color: "#5ee7ff", glow: "rgba(94,231,255,0.35)", icon: Icons.Network },
+  securite: { label: "Sécurité & Crypto", color: "#ffc857", glow: "rgba(214,196,154,0.16)", icon: Icons.Shield },
+  fullstack: { label: "Full-Stack", color: "#ff5da2", glow: "rgba(118,181,138,0.18)", icon: Icons.Layers },
+  systemes: { label: "Réseaux & DevOps", color: "#5ee7ff", glow: "rgba(155,201,167,0.18)", icon: Icons.Network },
 };
 
 const PROJECTS = [
@@ -281,10 +281,13 @@ function ProjectCard({ project }) {
 
 export default function Portfolio() {
   const [filter, setFilter] = useState("all");
+  const [projectQuery, setProjectQuery] = useState("");
 
-  const filtered = PROJECTS.filter((q) =>
-    filter === "all" ? true : q.category === filter
-  );
+  const filtered = PROJECTS.filter((q) => {
+    const matchesCategory = filter === "all" || q.category === filter;
+    const searchable = `${q.title} ${q.subtitle} ${q.summary} ${q.stack.join(" ")}`.toLowerCase();
+    return matchesCategory && searchable.includes(projectQuery.trim().toLowerCase());
+  });
 
   return (
     <div className="page">
@@ -292,23 +295,23 @@ export default function Portfolio() {
         @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
         :root {
-          --bg: #0f0a1c;
-          --surface: #19122c;
-          --surface-card: #1f1738;
-          --border: #332752;
-          --text: #f3eeff;
-          --muted: #a395c4;
-          --magenta: #ff5da2;
-          --purple-pill: #7c3aed;
-          --cyan: #5ee7ff;
-          --gold: #ffc857;
+          --bg: #101714;
+          --surface: #18211c;
+          --surface-card: #202b24;
+          --border: #34443a;
+          --text: #f1f5f1;
+          --muted: #a8b6aa;
+          --magenta: #76b58a;
+          --purple-pill: #355b43;
+          --cyan: #9bc9a7;
+          --gold: #d6c49a;
         }
 
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
 
         .page {
-          background: radial-gradient(1200px 600px at 15% -10%, #20133b 0%, var(--bg) 65%), var(--bg);
+          background: radial-gradient(1200px 600px at 15% -10%, #1c2a21 0%, var(--bg) 65%), var(--bg);
           color: var(--text);
           font-family: 'Inter', sans-serif;
           min-height: 100vh;
@@ -354,7 +357,7 @@ export default function Portfolio() {
         }
         .navLogo:hover {
           transform: scale(1.03);
-          text-shadow: 0 0 12px rgba(255, 93, 162, 0.4);
+          text-shadow: 0 0 12px rgba(118, 181, 138, 0.18);
         }
         .navLogo span { color: var(--magenta); }
         .navLinks {
@@ -392,13 +395,13 @@ export default function Portfolio() {
           border-radius: 50%;
           padding: 6px;
           background: linear-gradient(135deg, var(--magenta), var(--cyan));
-          box-shadow: 0 0 32px rgba(255, 93, 162, 0.4);
+          box-shadow: 0 0 32px rgba(118, 181, 138, 0.18);
           flex-shrink: 0;
           transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
         .profileWrap:hover {
           transform: scale(1.05) rotate(2deg);
-          box-shadow: 0 0 45px rgba(94, 231, 255, 0.55);
+          box-shadow: 0 0 45px rgba(155, 201, 167, 0.22);
         }
         .profileImg {
           width: 100%;
@@ -458,9 +461,9 @@ export default function Portfolio() {
         }
         .btn:hover {
           border-color: var(--cyan);
-          background: #23193e;
+          background: #26362b;
           transform: translateY(-3px);
-          box-shadow: 0 8px 20px -6px rgba(94, 231, 255, 0.3);
+          box-shadow: 0 8px 20px -6px rgba(155, 201, 167, 0.16);
         }
 
         /* SECTIONS */
@@ -547,7 +550,7 @@ export default function Portfolio() {
           font-family: 'Sora', sans-serif;
           font-size: clamp(10px, 2.2vw, 12px);
           font-weight: 700;
-          background: linear-gradient(90deg, #6366f1, #3b82f6);
+          background: linear-gradient(90deg, #527b60, #789b7d);
           color: #fff;
           padding: 4px 12px;
           border-radius: 999px;
@@ -556,7 +559,7 @@ export default function Portfolio() {
         }
         .timelineCard:hover .datePill {
           transform: scale(1.05);
-          box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+          box-shadow: 0 4px 12px rgba(82, 123, 96, 0.2);
         }
         .roleTitle {
           font-family: 'Sora', sans-serif;
@@ -667,7 +670,7 @@ export default function Portfolio() {
           transition: all 0.2s ease;
         }
         .filterBtn:hover { border-color: var(--magenta); color: var(--text); }
-        .filterBtn.active { background: var(--surface-card); color: var(--text); border-color: var(--magenta); box-shadow: 0 0 12px rgba(255, 93, 162, 0.3); }
+        .filterBtn.active { background: var(--surface-card); color: var(--text); border-color: var(--magenta); box-shadow: 0 0 12px rgba(118, 181, 138, 0.16); }
         
         .questGrid { 
           display: grid; 
@@ -718,7 +721,7 @@ export default function Portfolio() {
           width: clamp(38px, 8vw, 44px);
           height: clamp(38px, 8vw, 44px);
           border-radius: 50%;
-          background: #1c1533;
+          background: #1a261f;
           border: 1px solid var(--border);
           color: var(--text);
           display: flex;
@@ -732,7 +735,7 @@ export default function Portfolio() {
           border-color: var(--cyan);
           color: #fff;
           transform: translateY(-5px) scale(1.1);
-          box-shadow: 0 8px 20px rgba(124, 58, 237, 0.5);
+          box-shadow: 0 8px 20px rgba(53, 91, 67, 0.25);
         }
         .footerName {
           font-family: 'Sora', sans-serif;
@@ -824,7 +827,43 @@ export default function Portfolio() {
             height: 34px;
           }
         }
-      `}</style>
+      `}
+        /* Ajustements visuels et outils de navigation */
+        .projectTools { display: grid; gap: 16px; margin: 0 auto 26px; max-width: 720px; }
+        .projectSearch input {
+          width: 100%; padding: 13px 16px; border: 1px solid var(--border);
+          border-radius: 10px; background: var(--surface); color: var(--text);
+          font: inherit; outline: none; transition: border-color .2s, box-shadow .2s;
+        }
+        .projectSearch input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(155,201,167,.12); }
+        .projectSearch input::placeholder { color: var(--muted); }
+        .emptyProjects { text-align: center; color: var(--muted); padding: 28px 12px; border: 1px dashed var(--border); border-radius: 12px; }
+        .contactSection { padding-top: 24px; }
+        .contactPanel {
+          display: flex; align-items: center; justify-content: space-between; gap: 24px;
+          padding: clamp(22px, 5vw, 36px); border: 1px solid var(--border);
+          border-radius: 16px; background: linear-gradient(135deg, #202b24, #18211c);
+        }
+        .contactEyebrow { color: var(--cyan); font: 600 12px 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 8px; }
+        .contactPanel h2 { font: 700 clamp(21px, 4vw, 30px) 'Sora', sans-serif; margin: 0 0 8px; }
+        .contactCopy { max-width: 560px; color: var(--muted); margin: 0; font-size: 14px; }
+        .btnPrimary { background: #355b43; border-color: #527b60; color: #fff; white-space: nowrap; }
+        .btnPrimary:hover { background: #416c50; border-color: #9bc9a7; }
+        .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        .navbar { background: rgba(16,23,20,.94); }
+        .profileWrap { background: #527b60; box-shadow: 0 8px 28px rgba(0,0,0,.22); }
+        .profileWrap:hover { box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+        .quest:hover, .timelineCard:hover, .formCard:hover, .statCard:hover { box-shadow: 0 12px 28px rgba(0,0,0,.18); }
+        .filterBtn.active { box-shadow: none; }
+        @media (max-width: 620px) {
+          .contactPanel { align-items: flex-start; flex-direction: column; }
+          .contactPanel .btn { width: 100%; justify-content: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+
+      </style>
 
       {/* NAVIGATION : LIENS CORRESPONDANT EXACTEMENT À L'ORDRE DES SECTIONS */}
       <nav className="navbar">
@@ -835,6 +874,7 @@ export default function Portfolio() {
             <a href="#projects" className="navLink">Projets</a>
             <a href="#experience" className="navLink">Expérience</a>
             <a href="#formations" className="navLink">Formations</a>
+            <a href="#contact" className="navLink">Contact</a>
           </div>
         </div>
       </nav>
@@ -886,16 +926,22 @@ export default function Portfolio() {
           <div className="sectionHead">
             <h2 className="sectionTitle">Projets Réalisés</h2>
           </div>
-          <div className="filters">
+          <div className="projectTools">
+            <label className="projectSearch">
+              <span className="srOnly">Rechercher un projet</span>
+              <input value={projectQuery} onChange={(event) => setProjectQuery(event.target.value)} placeholder="Rechercher un projet ou une technologie…" />
+            </label>
+            <div className="filters">
             <button className={`filterBtn ${filter === "all" ? "active" : ""}`} onClick={() => setFilter("all")}>Tous</button>
             <button className={`filterBtn ${filter === "fullstack" ? "active" : ""}`} onClick={() => setFilter("fullstack")}>Full-Stack</button>
             <button className={`filterBtn ${filter === "securite" ? "active" : ""}`} onClick={() => setFilter("securite")}>Sécurité</button>
+            </div>
           </div>
-          <div className="questGrid">
+          {filtered.length > 0 ? <div className="questGrid">
             {filtered.map((q) => (
               <ProjectCard project={q} key={q.id} />
             ))}
-          </div>
+          </div> : <p className="emptyProjects">Aucun projet ne correspond à cette recherche.</p>}
         </section>
 
         {/* 3. EXPÉRIENCE */}
@@ -955,6 +1001,18 @@ export default function Portfolio() {
                 </li>
               </ul>
             </div>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="contactSection">
+          <div className="contactPanel">
+            <div>
+              <p className="contactEyebrow">Une idée, un projet ou une opportunité ?</p>
+              <h2>Échangeons ensemble.</h2>
+              <p className="contactCopy">Je suis disponible pour discuter de projets web, systèmes et réseaux, ainsi que de nouvelles collaborations.</p>
+            </div>
+            <a className="btn btnPrimary" href="mailto:ulrichalexandroh@gmail.com"><Icons.Mail /> Me contacter</a>
           </div>
         </section>
 
