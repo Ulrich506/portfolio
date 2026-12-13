@@ -827,7 +827,6 @@ export default function Portfolio() {
             height: 34px;
           }
         }
-      `}
         /* Ajustements visuels et outils de navigation */
         .projectTools { display: grid; gap: 16px; margin: 0 auto 26px; max-width: 720px; }
         .projectSearch input {
@@ -862,7 +861,7 @@ export default function Portfolio() {
         @media (prefers-reduced-motion: reduce) {
           *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
         }
-
+      `}
       </style>
 
       {/* NAVIGATION : LIENS CORRESPONDANT EXACTEMENT À L'ORDRE DES SECTIONS */}
